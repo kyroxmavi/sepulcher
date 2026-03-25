@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniOne — University Super App</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0c0c0f;
+  --bg2: #141418;
+  --bg3: #1c1c22;
+  --bg4: #242430;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0f0f5;
+  --text2: #9090a0;
+  --text3: #5a5a70;
+  --accent: #6c8fff;
+  --accent2: #4a6dff;
+  --green: #34d98b;
+  --green-bg: rgba(52,217,139,0.12);
+  --orange: #ff9f2e;
+  --orange-bg: rgba(255,159,46,0.12);
+  --red: #ff4d6a;
+  --red-bg: rgba(255,77,106,0.12);
+  --blue: #6c8fff;
+  --blue-bg: rgba(108,143,255,0.12);
+  --purple: #a78bfa;
+  --purple-bg: rgba(167,139,250,0.12);
+  --teal: #2dd4bf;
+  --teal-bg: rgba(45,212,191,0.12);
+  --font: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+  --display: 'Playfair Display', serif;
+  --r: 14px;
+  --r2: 20px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; overflow: hidden; }
+
+/* ── LOGIN SCREEN ── */
+#login-screen {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: stretch;
+  background: var(--bg);
+}
+.login-left {
+  width: 45%; background: linear-gradient(135deg,#0d1628 0%,#0f1e3a 50%,#091424 100%);
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 60px; position: relative; overflow: hidden;
+}
+.login-left::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(74,109,255,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 80%, rgba(45,212,191,0.08) 0%, transparent 50%);
+}
+.login-brand { position: relative; z-index: 1; text-align: center; }
+.login-logo-icon {
+  width: 72px; height: 72px; background: var(--accent2); border-radius: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 700; color: #fff; margin: 0 auto 24px;
+  box-shadow: 0 0 40px rgba(74,109,255,0.4);
+}
+.login-brand-name { font-family: var(--display); font-size: 42px; color: var(--text); letter-spacing: -1px; }
+.login-brand-tag { font-size: 14px; color: var(--text3); margin-top: 6px; font-family: var(--mono); }
+.login-features { margin-top: 48px; display: flex; flex-direction: column; gap: 14px; position: relative; z-index: 1; }
+.login-feat { display: flex; align-items: center; gap: 12px; }
+.login-feat-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex-shrink: 0; }
+.login-feat-text { font-size: 13px; color: var(--text2); }
+
+.login-right {
+  flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 60px;
+}
+.login-card {
+  width: 100%; max-width: 420px;
+}
+.login-tabs { display: flex; background: var(--bg3); border-radius: var(--r); padding: 4px; margin-bottom: 32px; }
+.login-tab {
+  flex: 1; padding: 10px; border: none; background: none; color: var(--text2);
+  font-size: 13px; font-weight: 600; font-family: var(--font); border-radius: 10px;
+  cursor: pointer; transition: all .2s;
+}
+.login-tab.active { background: var(--accent2); color: #fff; }
+.login-title { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 6px; }
+.login-sub { font-size: 13px; color: var(--text3); margin-bottom: 28px; }
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 12px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; display: block; }
+.form-input {
+  width: 100%; background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--r); padding: 13px 16px; color: var(--text);
+  font-family: var(--font); font-size: 14px; outline: none; transition: border-color .2s;
+}
+.form-input:focus { border-color: var(--accent2); }
+.form-input::placeholder { color: var(--text3); }
+.form-row { display: flex; gap: 12px; }
+.or-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; }
+.or-line { flex: 1; height: 1px; background: var(--border); }
+.or-text { font-size: 12px; color: var(--text3); }
+.login-btn {
+  width: 100%; padding: 14px; background: var(--accent2); color: #fff;
+  border: none; border-radius: var(--r); font-size: 15px; font-weight: 600;
+  font-family: var(--font); cursor: pointer; transition: opacity .2s; margin-top: 8px;
+}
+.login-btn:hover { opacity: 0.87; }
+.login-error { background: var(--red-bg); border: 1px solid rgba(255,77,106,0.2); border-radius: var(--r); padding: 10px 14px; font-size: 13px; color: var(--red); margin-top: 12px; display: none; }
+.demo-creds { margin-top: 20px; background: var(--bg3); border-radius: var(--r); padding: 14px; }
+.demo-title { font-size: 11px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+.demo-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--border); cursor: pointer; transition: opacity .2s; }
+.demo-row:last-child { border-bottom: none; }
+.demo-row:hover { opacity: 0.75; }
+.demo-role { font-size: 12px; color: var(--text2); font-weight: 500; }
+.demo-cred { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+
+/* ── APP ── */
+#app { display: none; }
+.app-shell { display: flex; height: 100vh; overflow: hidden; }
+.sidebar { width: 244px; background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; }
+.main { flex: 1; overflow-y: auto; background: var(--bg); }
+
+.sidebar-logo { padding: 24px 20px 16px; }
+.logo-mark { display: flex; align-items: center; gap: 10px; }
+.logo-icon { width: 34px; height: 34px; background: var(--accent2); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; color: #fff; }
+.logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+.logo-sub { font-size: 10px; color: var(--text3); font-family: var(--mono); margin-top: 1px; }
+.role-badge { margin: 0 16px 16px; display: flex; align-items: center; justify-content: space-between; background: var(--bg3); border-radius: 10px; padding: 8px 12px; }
+.role-tag { font-size: 11px; font-weight: 600; }
+.role-tag.student { color: var(--blue); }
+.role-tag.teacher { color: var(--teal); }
+.role-tag.admin { color: var(--green); }
+.logout-btn { font-size: 11px; color: var(--text3); background: none; border: none; cursor: pointer; font-family: var(--font); }
+.logout-btn:hover { color: var(--red); }
+.nav-section { padding: 0 10px; margin-bottom: 4px; }
+.nav-label { font-size: 10px; color: var(--text3); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: 0 10px; margin-bottom: 4px; margin-top: 14px; }
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; cursor: pointer; transition: all .15s; color: var(--text2); font-size: 13px; font-weight: 400; border: none; background: none; width: 100%; text-align: left; }
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active { background: var(--blue-bg); color: var(--accent); font-weight: 500; }
+.nav-icon { width: 18px; text-align: center; font-size: 14px; flex-shrink: 0; }
+.nav-badge { margin-left: auto; background: var(--red); color: #fff; font-size: 10px; font-weight: 600; border-radius: 20px; padding: 2px 6px; }
+.nav-badge.green { background: var(--green); }
+.nav-badge.orange { background: var(--orange); }
+.sidebar-profile { margin-top: auto; padding: 14px 16px; border-top: 1px solid var(--border); display: flex; align-items: center; gap: 10px; }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent2); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.profile-name { font-size: 13px; font-weight: 600; }
+.profile-dept { font-size: 11px; color: var(--text3); }
+
+/* ── PAGES ── */
+.page { display: none; padding: 28px 32px; min-height: 100vh; }
+.page.active { display: block; }
+.page-header { margin-bottom: 24px; }
+.page-title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; }
+.page-sub { font-size: 13px; color: var(--text2); margin-top: 4px; }
+
+/* CARDS */
+.card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 20px; }
+.card-sm { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; }
+
+/* STATS */
+.stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 20px; }
+.stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 18px; position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; border-radius: var(--r2) var(--r2) 0 0; }
+.stat-card.green::before { background: var(--green); }
+.stat-card.orange::before { background: var(--orange); }
+.stat-card.blue::before { background: var(--blue); }
+.stat-card.red::before { background: var(--red); }
+.stat-val { font-size: 28px; font-weight: 700; letter-spacing: -1px; margin-bottom: 3px; font-family: var(--mono); }
+.stat-val.green { color: var(--green); }
+.stat-val.orange { color: var(--orange); }
+.stat-val.blue { color: var(--blue); }
+.stat-val.red { color: var(--red); }
+.stat-label { font-size: 12px; color: var(--text2); }
+.stat-hint { font-size: 10px; color: var(--text3); margin-top: 4px; font-family: var(--mono); }
+
+/* LAYOUT */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.section-title { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px; }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-orange { background: var(--orange-bg); color: var(--orange); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); }
+.badge-teal { background: var(--teal-bg); color: var(--teal); }
+
+/* BAR */
+.bar-wrap { height: 5px; background: var(--bg4); border-radius: 3px; overflow: hidden; margin: 6px 0; }
+.bar-fill { height: 5px; border-radius: 3px; }
+
+/* BUTTONS */
+.btn { border: none; border-radius: var(--r); padding: 10px 20px; font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer; transition: all .15s; }
+.btn-primary { background: var(--accent2); color: #fff; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost { background: var(--bg3); color: var(--text2); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--border2); color: var(--text); }
+.btn-danger { background: var(--red-bg); color: var(--red); border: 1px solid rgba(255,77,106,0.2); }
+.btn-row { display: flex; gap: 8px; margin-top: 14px; }
+
+/* NOTICE BOARD */
+.notice-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 18px 20px; margin-bottom: 10px; cursor: pointer; transition: border-color .2s; position: relative; overflow: hidden; }
+.notice-card:hover { border-color: var(--border2); }
+.notice-card.pinned { border-color: rgba(255,159,46,0.3); }
+.notice-card.pinned::before { content: '📌'; position: absolute; top: 16px; right: 16px; font-size: 14px; }
+.notice-card.urgent { border-color: rgba(255,77,106,0.3); }
+.notice-card.urgent::before { content: '🔴'; position: absolute; top: 16px; right: 16px; font-size: 12px; }
+.notice-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.notice-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.notice-title { font-size: 14px; font-weight: 600; line-height: 1.4; }
+.notice-meta { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: var(--mono); }
+.notice-body { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
+.notice-footer { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.notice-from { font-size: 11px; color: var(--text3); }
+
+/* CLUBS */
+.club-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.club-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 18px; }
+.club-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.club-icon { width: 44px; height: 44px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+.club-name { font-size: 15px; font-weight: 600; }
+.club-members { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.club-next-meet { background: var(--bg3); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.meet-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; margin-bottom: 4px; }
+.meet-date { font-size: 13px; font-weight: 600; color: var(--text); }
+.meet-location { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: var(--mono); }
+.club-announcement { background: var(--bg4); border-radius: 8px; padding: 10px 12px; font-size: 12px; color: var(--text2); line-height: 1.5; margin-bottom: 10px; }
+.club-announcement strong { color: var(--text); font-weight: 600; }
+.join-btn { width: 100%; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: none; color: var(--text2); font-size: 12px; font-weight: 600; font-family: var(--font); cursor: pointer; transition: all .2s; }
+.join-btn:hover { background: var(--bg3); color: var(--text); border-color: var(--border2); }
+.join-btn.joined { background: var(--green-bg); color: var(--green); border-color: rgba(52,217,139,0.25); }
+
+/* ATTENDANCE */
+.subject-list { display: flex; flex-direction: column; gap: 10px; }
+.subject-row { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 16px 18px; }
+.subject-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.subject-name { font-size: 14px; font-weight: 600; }
+.subject-meta { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: var(--mono); }
+.pct-text { font-size: 20px; font-weight: 700; font-family: var(--mono); }
+.attend-stats { display: flex; gap: 16px; margin-top: 8px; }
+.attend-stat { font-size: 12px; color: var(--text2); }
+.attend-stat strong { color: var(--text); font-weight: 600; }
+.alert-pill { margin-top: 8px; padding: 7px 11px; border-radius: 8px; font-size: 12px; font-weight: 500; display: inline-block; }
+.alert-pill.safe { background: var(--green-bg); color: var(--green); }
+.alert-pill.warn { background: var(--orange-bg); color: var(--orange); }
+.alert-pill.danger { background: var(--red-bg); color: var(--red); }
+
+/* TIMETABLE */
+.timetable { border: 1px solid var(--border); border-radius: var(--r2); overflow: hidden; }
+.tt-header { display: grid; grid-template-columns: 64px repeat(5,1fr); background: var(--bg3); }
+.tt-cell { padding: 10px; font-size: 11px; color: var(--text3); font-weight: 600; text-align: center; border-right: 1px solid var(--border); }
+.tt-cell:last-child { border-right: none; }
+.tt-row { display: grid; grid-template-columns: 64px repeat(5,1fr); border-top: 1px solid var(--border); }
+.tt-time { padding: 12px 8px; font-size: 10px; color: var(--text3); font-family: var(--mono); display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--border); }
+.tt-slot { padding: 6px; border-right: 1px solid var(--border); min-height: 64px; display: flex; flex-direction: column; justify-content: center; }
+.tt-slot:last-child { border-right: none; }
+.tt-class { border-radius: 8px; padding: 7px 8px; }
+.tt-class.blue { background: var(--blue-bg); border: 1px solid rgba(108,143,255,0.2); }
+.tt-class.teal { background: var(--teal-bg); border: 1px solid rgba(45,212,191,0.2); }
+.tt-class.purple { background: var(--purple-bg); border: 1px solid rgba(167,139,250,0.2); }
+.tt-class.green { background: var(--green-bg); border: 1px solid rgba(52,217,139,0.2); }
+.tt-class.orange { background: var(--orange-bg); border: 1px solid rgba(255,159,46,0.2); }
+.tt-class-name { font-size: 11px; font-weight: 600; color: var(--text); }
+.tt-class-room { font-size: 9px; color: var(--text3); margin-top: 2px; font-family: var(--mono); }
+
+/* COURSES */
+.course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.course-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 18px; cursor: pointer; transition: border-color .2s; }
+.course-card:hover { border-color: var(--border2); }
+.course-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.course-name { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.course-code { font-size: 11px; color: var(--text3); margin-top: 2px; font-family: var(--mono); }
+.teacher-row { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.teacher-dot { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: #fff; flex-shrink: 0; }
+.teacher-name { font-size: 12px; font-weight: 500; }
+.teacher-dept { font-size: 11px; color: var(--text3); }
+.location-chip { background: var(--bg3); border-radius: 8px; padding: 8px 12px; margin-bottom: 10px; }
+.location-row { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.location-row + .location-row { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.loc-label { color: var(--text3); font-size: 10px; width: 50px; flex-shrink: 0; font-family: var(--mono); }
+.loc-value { font-weight: 500; color: var(--text); font-size: 12px; }
+.files-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.file-pill { display: flex; align-items: center; gap: 5px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 5px 10px; font-size: 11px; color: var(--text2); cursor: pointer; transition: all .15s; }
+.file-pill:hover { border-color: var(--accent); color: var(--accent); }
+.file-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; }
+.dot-red { background: var(--red); }
+.dot-blue { background: var(--blue); }
+.dot-green { background: var(--green); }
+
+/* GRADES */
+.score-table { width: 100%; border-collapse: collapse; }
+.score-table th { font-size: 10px; color: var(--text3); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+.score-table td { padding: 12px 14px; font-size: 13px; border-bottom: 1px solid var(--border); }
+.score-table tr:last-child td { border-bottom: none; }
+.score-table tr:hover td { background: var(--bg3); }
+.grade-chip { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; font-size: 12px; font-weight: 700; }
+
+/* OTP */
+.attend-flow { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 22px; margin-bottom: 16px; }
+.flow-steps { display: flex; gap: 0; margin: 18px 0; }
+.flow-step { flex: 1; text-align: center; position: relative; }
+.flow-step::after { content: ''; position: absolute; top: 18px; left: 50%; width: 100%; height: 1px; background: var(--border2); z-index: 0; }
+.flow-step:last-child::after { display: none; }
+.step-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin: 0 auto 6px; position: relative; z-index: 1; }
+.step-circle.done { background: var(--green); color: #fff; }
+.step-circle.active { background: var(--accent2); color: #fff; }
+.step-circle.pending { background: var(--bg4); color: var(--text3); border: 1px solid var(--border2); }
+.step-label { font-size: 11px; color: var(--text2); font-weight: 500; }
+.step-sub { font-size: 10px; color: var(--text3); font-family: var(--mono); }
+.otp-box { background: var(--bg3); border-radius: var(--r2); padding: 24px; text-align: center; margin: 14px 0; }
+.otp-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-family: var(--mono); }
+.otp-digits { font-size: 46px; font-weight: 700; font-family: var(--mono); color: var(--green); letter-spacing: 10px; margin-bottom: 14px; }
+.otp-timer-bar { height: 4px; background: var(--bg4); border-radius: 2px; overflow: hidden; margin-bottom: 6px; }
+.otp-timer-fill { height: 4px; background: var(--green); border-radius: 2px; transition: width 1s linear; }
+.otp-timer-text { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+.present-list { display: flex; flex-direction: column; gap: 5px; max-height: 180px; overflow-y: auto; }
+.present-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--bg3); border-radius: 8px; }
+.present-name { font-size: 13px; font-weight: 500; }
+
+/* ANON */
+.anon-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+.anon-msg { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 16px; }
+.anon-msg.blocked { border-color: rgba(255,77,106,0.2); background: rgba(255,77,106,0.03); }
+.anon-msg.troll { border-color: rgba(255,159,46,0.15); }
+.anon-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.anon-text { font-size: 13px; line-height: 1.6; }
+.anon-text.hidden { color: var(--text3); font-style: italic; }
+.anon-footer { display: flex; gap: 10px; margin-top: 8px; align-items: center; }
+.upvote-btn { display: flex; align-items: center; gap: 4px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 12px; color: var(--text2); cursor: pointer; transition: all .15s; }
+.upvote-btn:hover { border-color: var(--green); color: var(--green); }
+.ai-reason { font-size: 11px; color: var(--text3); margin-top: 5px; padding: 5px 8px; background: var(--bg3); border-radius: 6px; }
+.compose-box { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 18px; }
+.compose-textarea { width: 100%; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--r); padding: 12px; color: var(--text); font-family: var(--font); font-size: 13px; resize: none; height: 80px; outline: none; transition: border-color .2s; }
+.compose-textarea:focus { border-color: var(--accent); }
+.compose-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.compose-hint { font-size: 11px; color: var(--text3); }
+.submit-btn { background: var(--accent2); color: #fff; border: none; border-radius: 10px; padding: 9px 18px; font-size: 13px; font-weight: 600; font-family: var(--font); cursor: pointer; }
+.submit-btn:hover { opacity: 0.85; }
+.feedback-msg { margin-top: 8px; font-size: 12px; padding: 8px 12px; border-radius: 8px; display: none; }
+.feedback-msg.success { background: var(--green-bg); color: var(--green); display: block; }
+.feedback-msg.error { background: var(--red-bg); color: var(--red); display: block; }
+.feedback-msg.warn { background: var(--orange-bg); color: var(--orange); display: block; }
+
+/* ADMIN */
+.dept-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--bg3); border-radius: 10px; margin-bottom: 6px; }
+.dept-name { font-size: 13px; font-weight: 600; }
+.dept-meta { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* PROFILE */
+.profile-hero { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--r2); padding: 24px; margin-bottom: 18px; display: flex; align-items: center; gap: 18px; }
+.profile-avatar-big { width: 64px; height: 64px; border-radius: 50%; background: var(--accent2); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; color: #fff; }
+
+/* NOTIF BANNER */
+.notif-banner { background: rgba(255,159,46,0.08); border: 1px solid rgba(255,159,46,0.2); border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.notif-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+.notif-text { font-size: 13px; color: var(--orange); font-weight: 500; }
+
+/* GPA SIM */
+.gpa-sim { background: var(--bg3); border-radius: 10px; padding: 14px; margin-top: 12px; }
+.sim-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.sim-row:last-child { border-bottom: none; }
+.sim-scenario { font-size: 13px; color: var(--text2); }
+.sim-gpa { font-size: 14px; font-weight: 700; font-family: var(--mono); }
+
+/* MATERIALS */
+.mat-file-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--bg3); border-radius: 10px; }
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     LOGIN SCREEN
+════════════════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-left">
+    <div class="login-brand">
+      <div class="login-logo-icon">U</div>
+      <div class="login-brand-name">UniOne</div>
+      <div class="login-brand-tag">All platforms. One app.</div>
+      <div class="login-features">
+        <div class="login-feat"><div class="login-feat-dot"></div><div class="login-feat-text">Anti-proxy attendance — GPS + live selfie + QR</div></div>
+        <div class="login-feat"><div class="login-feat-dot" style="background:var(--purple)"></div><div class="login-feat-text">Grades & CGPA simulator in real-time</div></div>
+        <div class="login-feat"><div class="login-feat-dot" style="background:var(--orange)"></div><div class="login-feat-text">Official notices & urgent announcements</div></div>
+        <div class="login-feat"><div class="login-feat-dot" style="background:var(--green)"></div><div class="login-feat-text">Club meets, events & campus activities</div></div>
+        <div class="login-feat"><div class="login-feat-dot" style="background:var(--red)"></div><div class="login-feat-text">AI-moderated anonymous feedback</div></div>
+        <div class="login-feat"><div class="login-feat-dot" style="background:var(--blue)"></div><div class="login-feat-text">Replaces 6 separate portals completely</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <div class="login-tabs">
+        <button class="login-tab active" onclick="setLoginTab('student',this)">🎓 Student</button>
+        <button class="login-tab" onclick="setLoginTab('teacher',this)">📚 Teacher</button>
+        <button class="login-tab" onclick="setLoginTab('admin',this)">⚙️ Admin</button>
+      </div>
+
+      <!-- Student login -->
+      <div id="login-student">
+        <div class="login-title">Student Login</div>
+        <div class="login-sub">Use your university Roll No. or assigned Gmail</div>
+        <div class="form-group">
+          <label class="form-label">Roll No. / Gmail</label>
+          <input class="form-input" id="s-id" placeholder="e.g. 2022CSE042 or aryan@university.edu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="s-pass" type="password" placeholder="Your portal password" />
+        </div>
+        <div class="or-divider"><div class="or-line"></div><div class="or-text">or</div><div class="or-line"></div></div>
+        <div class="form-row">
+          <div class="form-group" style="flex:1;">
+            <label class="form-label">Roll No.</label>
+            <input class="form-input" id="s-roll" placeholder="2022CSE042" />
+          </div>
+          <div class="form-group" style="flex:1;">
+            <label class="form-label">DOB (as password)</label>
+            <input class="form-input" id="s-dob" placeholder="DDMMYYYY" />
+          </div>
+        </div>
+        <button class="login-btn" onclick="doLogin('student')">Sign in as Student</button>
+        <div class="login-error" id="login-err-student">Invalid credentials. Try again or use demo below.</div>
+      </div>
+
+      <!-- Teacher login -->
+      <div id="login-teacher" style="display:none;">
+        <div class="login-title">Faculty Login</div>
+        <div class="login-sub">Use your faculty ID or university Gmail</div>
+        <div class="form-group">
+          <label class="form-label">Faculty ID / Gmail</label>
+          <input class="form-input" id="t-id" placeholder="e.g. FAC2019CSE007 or dmehta@university.edu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="t-pass" type="password" placeholder="Faculty portal password" />
+        </div>
+        <button class="login-btn" onclick="doLogin('teacher')">Sign in as Faculty</button>
+        <div class="login-error" id="login-err-teacher">Invalid credentials. Try the demo below.</div>
+      </div>
+
+      <!-- Admin login -->
+      <div id="login-admin" style="display:none;">
+        <div class="login-title">Admin Login</div>
+        <div class="login-sub">University administration only</div>
+        <div class="form-group">
+          <label class="form-label">Admin ID</label>
+          <input class="form-input" id="a-id" placeholder="ADMIN001" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input class="form-input" id="a-pass" type="password" placeholder="Admin password" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">2FA Code (sent to admin email)</label>
+          <input class="form-input" id="a-2fa" placeholder="6-digit code" maxlength="6" />
+        </div>
+        <button class="login-btn" onclick="doLogin('admin')">Sign in as Admin</button>
+        <div class="login-error" id="login-err-admin">Invalid credentials or wrong 2FA code.</div>
+      </div>
+
+      <!-- Demo credentials -->
+      <div class="demo-creds">
+        <div class="demo-title">Demo credentials — click to autofill</div>
+        <div class="demo-row" onclick="fillDemo('student')">
+          <span class="demo-role">🎓 Student</span>
+          <span class="demo-cred">2022CSE042 / pass123</span>
+        </div>
+        <div class="demo-row" onclick="fillDemo('teacher')">
+          <span class="demo-role">📚 Teacher</span>
+          <span class="demo-cred">FAC2019CSE007 / teach123</span>
+        </div>
+        <div class="demo-row" onclick="fillDemo('admin')">
+          <span class="demo-role">⚙️ Admin</span>
+          <span class="demo-cred">ADMIN001 / admin123 / 2FA: 000000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════
+     MAIN APP
+════════════════════════════════════════════════════════ -->
+<div id="app">
+<div class="app-shell">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-icon">U</div>
+      <div>
+        <div class="logo-text">UniOne</div>
+        <div class="logo-sub">All platforms. One app.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="role-badge">
+    <span class="role-tag" id="role-tag-display">Student</span>
+    <button class="logout-btn" onclick="logout()">← Logout</button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Main</div>
+    <button class="nav-item active" onclick="showPage('home',this)"><span class="nav-icon">⌂</span> Dashboard</button>
+    <button class="nav-item" onclick="showPage('notices',this)"><span class="nav-icon">📋</span> Notices <span class="nav-badge orange">5</span></button>
+    <button class="nav-item" onclick="showPage('attendance',this)"><span class="nav-icon">✓</span> Attendance <span class="nav-badge red">!</span></button>
+    <button class="nav-item" onclick="showPage('timetable',this)"><span class="nav-icon">◫</span> Timetable</button>
+    <button class="nav-item" onclick="showPage('courses',this)"><span class="nav-icon">⊞</span> Courses</button>
+    <button class="nav-item" onclick="showPage('materials',this)"><span class="nav-icon">⊡</span> Materials <span class="nav-badge green">3</span></button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Academic</div>
+    <button class="nav-item" onclick="showPage('grades',this)"><span class="nav-icon">◈</span> Grades & Scores</button>
+    <button class="nav-item" onclick="showPage('clubs',this)"><span class="nav-icon">◉</span> Clubs & Events <span class="nav-badge green">2</span></button>
+    <button class="nav-item" onclick="showPage('anon',this)"><span class="nav-icon">◎</span> Anonymous Voice</button>
+    <button class="nav-item admin-only" onclick="showPage('admin',this)" style="display:none"><span class="nav-icon">⊛</span> Admin Panel</button>
+  </div>
+  <div class="nav-section">
+    <div class="nav-label">Account</div>
+    <button class="nav-item" onclick="showPage('profile',this)"><span class="nav-icon">◉</span> Profile</button>
+  </div>
+
+  <div class="sidebar-profile">
+    <div class="avatar" id="sb-avatar">AS</div>
+    <div>
+      <div class="profile-name" id="sb-name">Aryan Sharma</div>
+      <div class="profile-dept" id="sb-dept">CSE · Sem 5 · 2022</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+<!-- ═══════ HOME ═══════ -->
+<div class="page active" id="page-home">
+  <div class="page-header">
+    <div class="page-title" id="home-greeting">Good morning, Aryan 👋</div>
+    <div class="page-sub">Wednesday, 25 March 2026 · Semester 5 · CSE Department</div>
+  </div>
+  <div class="notif-banner">
+    <div class="notif-dot"></div>
+    <div class="notif-text">OS Lab attendance at 68% — attend next 3 classes to avoid de-barment</div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card green"><div class="stat-val green">82%</div><div class="stat-label">Overall attendance</div><div class="stat-hint">4 subjects safe</div></div>
+    <div class="stat-card orange"><div class="stat-val orange">1</div><div class="stat-label">Subject at risk</div><div class="stat-hint">OS Lab → 68%</div></div>
+    <div class="stat-card blue"><div class="stat-val blue">7.8</div><div class="stat-label">Current CGPA</div><div class="stat-hint">Up from 7.5 last sem</div></div>
+    <div class="stat-card blue"><div class="stat-val blue">5</div><div class="stat-label">New notices</div><div class="stat-hint">2 urgent</div></div>
+  </div>
+  <div class="grid-2" style="margin-bottom:20px;">
+    <div>
+      <div class="section-title">Today's classes</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card-sm" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:13px;font-weight:600;">Data Structures</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">9:00 AM · A-Blk · Fl2 · Rm 204</div></div>
+          <span class="badge badge-green">Now</span>
+        </div>
+        <div class="card-sm" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:13px;font-weight:600;">OS Lab</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">11:00 AM · C-Blk · Fl1 · Lab 302</div></div>
+          <span class="badge badge-orange">Risk ⚠</span>
+        </div>
+        <div class="card-sm" style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:13px;font-weight:600;">DBMS</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">2:00 PM · B-Blk · Fl3 · Rm 308</div></div>
+          <span class="badge badge-blue">Later</span>
+        </div>
+      </div>
+      <div style="margin-top:16px;" class="section-title">Upcoming club meet</div>
+      <div class="card-sm" style="display:flex;align-items:center;gap:12px;">
+        <div style="width:38px;height:38px;background:var(--purple-bg);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;">💻</div>
+        <div>
+          <div style="font-size:13px;font-weight:600;">Coding Club</div>
+          <div style="font-size:11px;color:var(--text3);font-family:var(--mono);">Tomorrow · 4:00 PM · Seminar Hall A</div>
+          <div style="font-size:11px;color:var(--purple);margin-top:2px;">Hackathon team selections</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Latest notices</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="card-sm" style="border-color:rgba(255,77,106,0.25);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">Mid-semester exam schedule</span>
+            <span class="badge badge-red">Urgent</span>
+          </div>
+          <div style="font-size:12px;color:var(--text2);">Exams start April 7. Hall tickets now available in your profile.</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono);">Posted by: Exam Cell · 2h ago</div>
+        </div>
+        <div class="card-sm">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span style="font-size:13px;font-weight:600;">Library extended hours</span>
+            <span class="badge badge-blue">New</span>
+          </div>
+          <div style="font-size:12px;color:var(--text2);">Open till 10 PM starting April 1 through exam week.</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono);">Posted by: Library Admin · 5h ago</div>
+        </div>
+      </div>
+      <div style="margin-top:16px;" class="section-title">AI smart summary</div>
+      <div class="card" style="background:linear-gradient(135deg,#0d1628,#111827);border-color:rgba(108,143,255,0.2);">
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-bottom:8px;">AI · Updated just now</div>
+        <div style="font-size:13px;line-height:1.7;color:var(--text2);">Your <span style="color:var(--accent);">DSA score</span> is in the top 15%. <span style="color:var(--orange);">OS Lab is your only concern</span> — 3 classes gets you to 75%. <span style="color:var(--green);">DBMS assignment due Friday</span> — Normalization.pdf uploaded today. <span style="color:var(--purple);">Coding Club hackathon tomorrow</span> — team of 3 needed.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ NOTICES ═══════ -->
+<div class="page" id="page-notices">
+  <div class="page-header">
+    <div class="page-title">Official Notices</div>
+    <div class="page-sub">University-wide announcements, circulars & urgent alerts</div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+    <button class="btn btn-primary" style="padding:7px 14px;font-size:12px;" onclick="filterNotice('all',this)">All</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" onclick="filterNotice('urgent',this)">🔴 Urgent</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" onclick="filterNotice('exam',this)">📝 Exams</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" onclick="filterNotice('events',this)">🎉 Events</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" onclick="filterNotice('infra',this)">🏗 Infrastructure</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;" onclick="filterNotice('academic',this)">📚 Academic</button>
+  </div>
+
+  <div id="notices-list">
+    <div class="notice-card urgent" data-cat="exam urgent">
+      <div class="notice-top">
+        <div class="notice-icon" style="background:var(--red-bg);">📝</div>
+        <div>
+          <div class="notice-title">Mid-Semester Examination Schedule — Spring 2026</div>
+          <div class="notice-meta">Exam Cell · March 25, 2026 · 2h ago</div>
+        </div>
+      </div>
+      <div class="notice-body">Mid-semester examinations will commence from <strong>April 7, 2026</strong>. Hall tickets are available for download in your Profile page under "Exam Documents". Students must report 30 minutes before their scheduled exam. Mobile phones are strictly prohibited in the hall.</div>
+      <div class="notice-footer">
+        <span class="notice-from">From: Office of the Controller of Examinations</span>
+        <div style="display:flex;gap:8px;"><span class="badge badge-red">Urgent</span><span class="badge badge-blue">Exam</span></div>
+      </div>
+    </div>
+
+    <div class="notice-card pinned" data-cat="academic">
+      <div class="notice-top">
+        <div class="notice-icon" style="background:var(--orange-bg);">📌</div>
+        <div>
+          <div class="notice-title">Academic Calendar Revision — Revised dates for internal assessments</div>
+          <div class="notice-meta">Academic Section · March 24, 2026 · Yesterday</div>
+        </div>
+      </div>
+      <div class="notice-body">The schedule for Internal Assessment 2 (IA-2) has been revised. The new dates are <strong>April 10–14, 2026</strong>. Departments have been notified and individual subject schedules will be uploaded by HODs within 48 hours.</div>
+      <div class="notice-footer">
+        <span class="notice-from">From: Dean, Academic Affairs</span>
+        <div style="display:flex;gap:8px;"><span class="badge badge-orange">Academic</span></div>
+      </div>
+    </div>
+
+    <div class="notice-card" data-cat="infra">
+      <div class="notice-top">
+        <div class="notice-icon" style="background:var(--teal-bg);">🏗</div>
+        <div>
+          <div class="notice-title">Library Extended Hours during Exam Season</div>
+          <div class="notice-meta">Library Administration · March 25, 2026 · 5h ago</div>
+        </div>
+      </div>
+      <div class="notice-body">The Central Library will remain open till <strong>10:00 PM</strong> starting April 1 through April 20. Study rooms must be booked in advance via UniOne. Noise-free zones have been expanded to Floors 2 and 3.</div>
+      <div class="notice-footer">
+        <span class="notice-from">From: Library Administration</span>
+        <div style="display:flex;gap:8px;"><span class="badge badge-teal">Infrastructure</span></div>
+      </div>
+    </div>
+
+    <div class="notice-card" data-cat="events">
+      <div class="notice-top">
+        <div class="notice-icon" style="background:var(--purple-bg);">🎉</div>
+        <div>
+          <div class="notice-title">Annual Tech Fest "CIPHER 2026" — Registration Open</div>
+          <div class="notice-meta">Student Affairs · March 23, 2026 · 2 days ago</div>
+        </div>
+      </div>
+      <div class="notice-body">Registrations for CIPHER 2026 (April 18–20) are now open. Events include Hackathon, Robo Wars, Paper Presentation, and Code Golf. Last date to register: <strong>April 10</strong>. Inter-college participants welcome.</div>
+      <div class="notice-footer">
+        <span class="notice-from">From: Student Affairs Office</span>
+        <div style="display:flex;gap:8px;"><span class="badge badge-purple">Events</span><span class="badge badge-green">Open</span></div>
+      </div>
+    </div>
+
+    <div class="notice-card" data-cat="urgent infra">
+      <div class="notice-top">
+        <div class="notice-icon" style="background:var(--red-bg);">⚡</div>
+        <div>
+          <div class="notice-title">Power shutdown — C-Block Saturday 8 AM to 2 PM</div>
+          <div class="notice-meta">Facilities Management · March 24, 2026 · Yesterday</div>
+        </div>
+      </div>
+      <div class="notice-body">Scheduled maintenance will cause a power shutdown in <strong>C-Block</strong> on Saturday, March 28 from 8:00 AM to 2:00 PM. All lab classes scheduled in this period have been shifted to D-Block. Check revised timetable on UniOne.</div>
+      <div class="notice-footer">
+        <span class="notice-from">From: Facilities Management Cell</span>
+        <div style="display:flex;gap:8px;"><span class="badge badge-orange">Infrastructure</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ATTENDANCE ═══════ -->
+<div class="page" id="page-attendance">
+  <div class="page-header">
+    <div class="page-title">Attendance</div>
+    <div class="page-sub">Spring 2026 · CSE · 5 subjects tracked</div>
+  </div>
+  <div class="attend-flow">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <div><div style="font-size:15px;font-weight:600;">Attendance session</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Teacher controls · CSE301 · Data Structures</div></div>
+      <span id="session-status" class="badge badge-blue">Idle</span>
+    </div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.7;background:var(--bg3);border-radius:var(--r);padding:12px;">
+      <strong style="color:var(--teal);">Anti-proxy system:</strong> GPS location verified → Live selfie (camera only) → QR scanned — all 3 matched server-side. Random re-check pings mid-class. Leaving early = attendance revoked.
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step"><div class="step-circle done">✓</div><div class="step-label">GPS check</div><div class="step-sub">±15m</div></div>
+      <div class="flow-step"><div class="step-circle done">✓</div><div class="step-label">Live selfie</div><div class="step-sub">No gallery</div></div>
+      <div class="flow-step"><div class="step-circle active">3</div><div class="step-label">Scan QR</div><div class="step-sub">30s rotate</div></div>
+      <div class="flow-step"><div class="step-circle pending">4</div><div class="step-label">Server verify</div><div class="step-sub">All 3 together</div></div>
+    </div>
+    <div id="otp-idle-state">
+      <button class="btn btn-primary" onclick="startSession()" style="width:100%;">Start attendance session</button>
+    </div>
+    <div id="otp-active-state" style="display:none;">
+      <div class="otp-box">
+        <div class="otp-label">Session OTP — show to class</div>
+        <div class="otp-digits" id="otp-display">7 4 2 1</div>
+        <div class="otp-timer-bar"><div class="otp-timer-fill" id="otp-bar" style="width:100%"></div></div>
+        <div class="otp-timer-text" id="otp-timer">30s remaining</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <div style="font-size:13px;color:var(--text2);">Present: <strong id="present-count" style="color:var(--text)">3</strong> / 42</div>
+        <button class="btn btn-danger" onclick="endSession()" style="padding:7px 14px;font-size:12px;">Close session</button>
+      </div>
+      <div class="present-list" id="present-list">
+        <div class="present-row"><span class="present-name">Aryan Sharma</span><span class="badge badge-green">Present</span></div>
+        <div class="present-row"><span class="present-name">Priya Mehta</span><span class="badge badge-green">Present</span></div>
+        <div class="present-row"><span class="present-name">Rahul Verma</span><span class="badge" style="background:var(--bg4);color:var(--text3);">Absent</span></div>
+        <div class="present-row"><span class="present-name">Sneha Iyer</span><span class="badge badge-green">Present</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="section-title">Subject-wise breakdown</div>
+  <div class="subject-list">
+    <div class="subject-row">
+      <div class="subject-top"><div><div class="subject-name">Data Structures & Algorithms</div><div class="subject-meta">CSE301 · Dr. Mehta · 40 classes held</div></div><div class="pct-text" style="color:var(--green);">90%</div></div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:90%;background:var(--green)"></div></div>
+      <div class="attend-stats"><div class="attend-stat">Attended: <strong>36</strong></div><div class="attend-stat">Missed: <strong>4</strong></div><div class="attend-stat">Can miss: <strong>6 more</strong></div></div>
+      <span class="alert-pill safe">✓ Safe — comfortably above 75%</span>
+    </div>
+    <div class="subject-row" style="border-color:rgba(255,77,106,0.25);">
+      <div class="subject-top"><div><div class="subject-name">Operating Systems Lab</div><div class="subject-meta">CSE302L · Dr. Patel · 35 classes held</div></div><div class="pct-text" style="color:var(--red);">68%</div></div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:68%;background:var(--red)"></div></div>
+      <div class="attend-stats"><div class="attend-stat">Attended: <strong>24</strong></div><div class="attend-stat">Missed: <strong>11</strong></div><div class="attend-stat">Need: <strong>3 more to reach 75%</strong></div></div>
+      <span class="alert-pill danger">⚠ DANGER — must attend next 3 consecutive classes</span>
+    </div>
+    <div class="subject-row" style="border-color:rgba(255,159,46,0.2);">
+      <div class="subject-top"><div><div class="subject-name">Database Management Systems</div><div class="subject-meta">CSE303 · Prof. Rao · 38 classes held</div></div><div class="pct-text" style="color:var(--orange);">79%</div></div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:79%;background:var(--orange)"></div></div>
+      <div class="attend-stats"><div class="attend-stat">Attended: <strong>30</strong></div><div class="attend-stat">Missed: <strong>8</strong></div><div class="attend-stat">Can miss: <strong>2 more</strong></div></div>
+      <span class="alert-pill warn">⚡ Caution — only 2 more misses allowed</span>
+    </div>
+    <div class="subject-row">
+      <div class="subject-top"><div><div class="subject-name">Computer Networks</div><div class="subject-meta">CSE304 · Dr. Singh · 36 classes held</div></div><div class="pct-text" style="color:var(--green);">88%</div></div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:88%;background:var(--green)"></div></div>
+      <div class="attend-stats"><div class="attend-stat">Attended: <strong>32</strong></div><div class="attend-stat">Missed: <strong>4</strong></div><div class="attend-stat">Can miss: <strong>5 more</strong></div></div>
+      <span class="alert-pill safe">✓ Safe</span>
+    </div>
+    <div class="subject-row">
+      <div class="subject-top"><div><div class="subject-name">Mathematics IV</div><div class="subject-meta">MTH401 · Dr. Kapoor · 34 classes held</div></div><div class="pct-text" style="color:var(--green);">82%</div></div>
+      <div class="bar-wrap"><div class="bar-fill" style="width:82%;background:var(--green)"></div></div>
+      <div class="attend-stats"><div class="attend-stat">Attended: <strong>28</strong></div><div class="attend-stat">Missed: <strong>6</strong></div><div class="attend-stat">Can miss: <strong>3 more</strong></div></div>
+      <span class="alert-pill safe">✓ Safe</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ TIMETABLE ═══════ -->
+<div class="page" id="page-timetable">
+  <div class="page-header">
+    <div class="page-title">Weekly Timetable</div>
+    <div class="page-sub">CSE · Semester 5 · Batch 2022–26 · Block & floor info included</div>
+  </div>
+  <div class="timetable">
+    <div class="tt-header"><div class="tt-cell">Time</div><div class="tt-cell">Monday</div><div class="tt-cell">Tuesday</div><div class="tt-cell">Wednesday</div><div class="tt-cell">Thursday</div><div class="tt-cell">Friday</div></div>
+    <div class="tt-row">
+      <div class="tt-time">9:00</div>
+      <div class="tt-slot"><div class="tt-class blue"><div class="tt-class-name">Data Structures</div><div class="tt-class-room">A-Blk·Fl2·Rm204·Dr.Mehta</div></div></div>
+      <div class="tt-slot"><div class="tt-class teal"><div class="tt-class-name">DBMS</div><div class="tt-class-room">B-Blk·Fl3·Rm308·Prof.Rao</div></div></div>
+      <div class="tt-slot"><div class="tt-class blue"><div class="tt-class-name">Data Structures</div><div class="tt-class-room">A-Blk·Fl2·Rm204·Dr.Mehta</div></div></div>
+      <div class="tt-slot"></div>
+      <div class="tt-slot"><div class="tt-class purple"><div class="tt-class-name">Math IV</div><div class="tt-class-room">D-Blk·Fl1·Rm104·Dr.Kapoor</div></div></div>
+    </div>
+    <div class="tt-row">
+      <div class="tt-time">11:00</div>
+      <div class="tt-slot"><div class="tt-class green"><div class="tt-class-name">CN Lab</div><div class="tt-class-room">C-Blk·Fl1·Lab101·Dr.Singh</div></div></div>
+      <div class="tt-slot"><div class="tt-class orange"><div class="tt-class-name">OS Lab ⚠</div><div class="tt-class-room">C-Blk·Fl1·Lab302·Dr.Patel</div></div></div>
+      <div class="tt-slot"></div>
+      <div class="tt-slot"><div class="tt-class teal"><div class="tt-class-name">DBMS Lab</div><div class="tt-class-room">B-Blk·Fl2·Lab201·Prof.Rao</div></div></div>
+      <div class="tt-slot"><div class="tt-class blue"><div class="tt-class-name">Networks</div><div class="tt-class-room">A-Blk·Fl3·Rm310·Dr.Singh</div></div></div>
+    </div>
+    <div class="tt-row">
+      <div class="tt-time">2:00</div>
+      <div class="tt-slot"></div>
+      <div class="tt-slot"><div class="tt-class purple"><div class="tt-class-name">Math IV</div><div class="tt-class-room">D-Blk·Fl1·Rm104·Dr.Kapoor</div></div></div>
+      <div class="tt-slot"><div class="tt-class green"><div class="tt-class-name">Networks</div><div class="tt-class-room">A-Blk·Fl3·Rm310·Dr.Singh</div></div></div>
+      <div class="tt-slot"><div class="tt-class blue"><div class="tt-class-name">Data Structures</div><div class="tt-class-room">A-Blk·Fl2·Rm204·Dr.Mehta</div></div></div>
+      <div class="tt-slot"><div class="tt-class teal"><div class="tt-class-name">DBMS</div><div class="tt-class-room">B-Blk·Fl3·Rm308·Prof.Rao</div></div></div>
+    </div>
+    <div class="tt-row">
+      <div class="tt-time">4:00</div>
+      <div class="tt-slot"><div class="tt-class orange"><div class="tt-class-name">OS Theory</div><div class="tt-class-room">A-Blk·Fl2·Rm206·Dr.Patel</div></div></div>
+      <div class="tt-slot"></div>
+      <div class="tt-slot"><div class="tt-class purple"><div class="tt-class-name">Math IV</div><div class="tt-class-room">D-Blk·Fl1·Rm104·Dr.Kapoor</div></div></div>
+      <div class="tt-slot"><div class="tt-class orange"><div class="tt-class-name">OS Theory</div><div class="tt-class-room">A-Blk·Fl2·Rm206·Dr.Patel</div></div></div>
+      <div class="tt-slot"></div>
+    </div>
+  </div>
+  <div style="margin-top:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;">
+    <div class="card-sm"><div style="font-size:13px;font-weight:600;">A-Block</div><div style="font-size:11px;color:var(--text3);margin-top:3px;">Main academic · Fl 1–4 · Lecture halls</div></div>
+    <div class="card-sm"><div style="font-size:13px;font-weight:600;">B-Block</div><div style="font-size:11px;color:var(--text3);margin-top:3px;">Science block · Fl 1–3 · Lecture + labs</div></div>
+    <div class="card-sm"><div style="font-size:13px;font-weight:600;">C-Block</div><div style="font-size:11px;color:var(--text3);margin-top:3px;">Lab block · Fl 1 only · All computer labs</div></div>
+    <div class="card-sm"><div style="font-size:13px;font-weight:600;">D-Block</div><div style="font-size:11px;color:var(--text3);margin-top:3px;">Math & physics · Fl 1 · Small group rooms</div></div>
+  </div>
+</div>
+
+<!-- ═══════ COURSES ═══════ -->
+<div class="page" id="page-courses">
+  <div class="page-header">
+    <div class="page-title">My Courses</div>
+    <div class="page-sub">CSE Department only · Department isolation active · Semester 5</div>
+  </div>
+  <div style="background:var(--blue-bg);border:1px solid rgba(108,143,255,0.2);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:12px;color:var(--blue);">
+    Department isolation is active — only CSE courses visible. Students from other departments cannot see this.
+  </div>
+  <div class="course-grid">
+    <div class="course-card">
+      <div class="course-header"><div><div class="course-name">Data Structures & Algorithms</div><div class="course-code">CSE301 · 4 credits</div></div><span class="badge badge-green">A</span></div>
+      <div class="teacher-row"><div class="teacher-dot" style="background:#4a6dff;">DM</div><div><div class="teacher-name">Dr. Deepak Mehta</div><div class="teacher-dept">Assoc. Prof · CSE</div></div></div>
+      <div class="location-chip"><div class="location-row"><span class="loc-label">Block</span><span class="loc-value">A-Block · Floor 2 · Room 204</span></div><div class="location-row"><span class="loc-label">Type</span><span class="loc-value">Lecture hall · 60 seats</span></div></div>
+      <div class="files-list"><div class="file-pill"><div class="file-dot dot-red"></div>Lecture 12 – Trees.pdf</div><div class="file-pill"><div class="file-dot dot-blue"></div>Graphs.pptx</div><div class="file-pill"><div class="file-dot dot-green"></div>Assignment 3.pdf</div></div>
+    </div>
+    <div class="course-card" style="border-color:rgba(255,77,106,0.2);">
+      <div class="course-header"><div><div class="course-name">Operating Systems</div><div class="course-code">CSE302/302L · 3+1 credits</div></div><span class="badge badge-orange">B+</span></div>
+      <div class="teacher-row"><div class="teacher-dot" style="background:#1D9E75;">RP</div><div><div class="teacher-name">Dr. Raj Patel</div><div class="teacher-dept">Professor · CSE</div></div></div>
+      <div class="location-chip" style="border-color:rgba(255,77,106,0.15);">
+        <div class="location-row"><span class="loc-label">Theory</span><span class="loc-value">A-Block · Fl 2 · Rm 206</span></div>
+        <div class="location-row"><span class="loc-label">Lab</span><span class="loc-value">C-Block · Fl 1 · Lab 302 <span class="badge badge-red" style="font-size:10px;margin-left:4px;">⚠ 68%</span></span></div>
+      </div>
+      <div class="files-list"><div class="file-pill"><div class="file-dot dot-red"></div>Process Mgmt.pdf</div><div class="file-pill"><div class="file-dot dot-red"></div>Memory Mgmt.pdf</div></div>
+    </div>
+    <div class="course-card">
+      <div class="course-header"><div><div class="course-name">Database Management Systems</div><div class="course-code">CSE303 · 4 credits</div></div><span class="badge badge-green">A-</span></div>
+      <div class="teacher-row"><div class="teacher-dot" style="background:#BA7517;">SR</div><div><div class="teacher-name">Prof. Suresh Rao</div><div class="teacher-dept">Professor · CSE</div></div></div>
+      <div class="location-chip"><div class="location-row"><span class="loc-label">Block</span><span class="loc-value">B-Block · Floor 3 · Room 308</span></div><div class="location-row"><span class="loc-label">Type</span><span class="loc-value">Seminar hall · 40 seats</span></div></div>
+      <div class="files-list"><div class="file-pill"><div class="file-dot dot-blue"></div>SQL Intro.pptx</div><div class="file-pill"><div class="file-dot dot-blue"></div>Normalization.pptx</div><div class="file-pill"><div class="file-dot dot-red"></div>ER Diagrams.pdf</div></div>
+    </div>
+    <div class="course-card">
+      <div class="course-header"><div><div class="course-name">Computer Networks</div><div class="course-code">CSE304 · 3 credits</div></div><span class="badge badge-green">A</span></div>
+      <div class="teacher-row"><div class="teacher-dot" style="background:#534AB7;">AS</div><div><div class="teacher-name">Dr. Amit Singh</div><div class="teacher-dept">Assoc. Prof · CSE</div></div></div>
+      <div class="location-chip"><div class="location-row"><span class="loc-label">Block</span><span class="loc-value">A-Block · Floor 3 · Room 310</span></div><div class="location-row"><span class="loc-label">Type</span><span class="loc-value">Lecture hall · 60 seats</span></div></div>
+      <div class="files-list"><div class="file-pill"><div class="file-dot dot-red"></div>TCP-IP Model.pdf</div><div class="file-pill"><div class="file-dot dot-blue"></div>OSI Model.pptx</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MATERIALS ═══════ -->
+<div class="page" id="page-materials">
+  <div class="page-header">
+    <div class="page-title">Course Materials</div>
+    <div class="page-sub">All PDFs and slides uploaded by your teachers · 3 new today</div>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:16px;">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><div><div style="font-size:14px;font-weight:600;">Data Structures & Algorithms</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">CSE301 · Dr. Mehta</div></div><span class="badge badge-green">3 files</span></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="mat-file-row"><div style="display:flex;align-items:center;gap:8px;"><div class="file-dot dot-red" style="width:7px;height:7px;"></div><div><div style="font-size:13px;font-weight:500;">Lecture 12 – Trees and Traversals.pdf</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">2h ago · 2.4 MB</div></div></div><span class="badge badge-blue">New</span></div>
+        <div class="mat-file-row"><div style="display:flex;align-items:center;gap:8px;"><div class="file-dot dot-blue" style="width:7px;height:7px;"></div><div><div style="font-size:13px;font-weight:500;">Graphs – Lecture Slides.pptx</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">Yesterday · 8.1 MB</div></div></div><span class="badge badge-purple">PPT</span></div>
+        <div class="mat-file-row"><div style="display:flex;align-items:center;gap:8px;"><div class="file-dot dot-green" style="width:7px;height:7px;"></div><div><div style="font-size:13px;font-weight:500;">Assignment 3 – Sorting.pdf</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">Due Friday · 450 KB</div></div></div><span class="badge badge-orange">Due Fri</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><div><div style="font-size:14px;font-weight:600;">Database Management Systems</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">CSE303 · Prof. Rao</div></div><span class="badge badge-blue">1 new</span></div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div class="mat-file-row"><div style="display:flex;align-items:center;gap:8px;"><div class="file-dot dot-blue" style="width:7px;height:7px;"></div><div><div style="font-size:13px;font-weight:500;">Normalization – 1NF to BCNF.pptx</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">Today · 5.6 MB</div></div></div><span class="badge badge-blue">New</span></div>
+        <div class="mat-file-row"><div style="display:flex;align-items:center;gap:8px;"><div class="file-dot dot-red" style="width:7px;height:7px;"></div><div><div style="font-size:13px;font-weight:500;">ER Diagrams – Lecture Notes.pdf</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono);">3 days ago · 1.2 MB</div></div></div><span class="badge badge-teal">PDF</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ GRADES ═══════ -->
+<div class="page" id="page-grades">
+  <div class="page-header">
+    <div class="page-title">Grades & Scores</div>
+    <div class="page-sub">Semester 5 · Live from EMS · No separate portal login needed</div>
+  </div>
+  <div class="stat-grid">
+    <div class="stat-card blue"><div class="stat-val blue">7.8</div><div class="stat-label">Current CGPA</div><div class="stat-hint">+0.3 from last sem</div></div>
+    <div class="stat-card green"><div class="stat-val green">86%</div><div class="stat-label">Avg mid-sem score</div><div class="stat-hint">Class avg: 71%</div></div>
+    <div class="stat-card blue"><div class="stat-val blue" style="font-size:20px;">Top 15%</div><div class="stat-label">Class rank</div><div class="stat-hint">DSA · best subject</div></div>
+    <div class="stat-card orange"><div class="stat-val orange">2</div><div class="stat-label">Assignments due</div><div class="stat-hint">This week</div></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="section-title">Subject scores</div>
+      <div class="card" style="padding:0;overflow:hidden;">
+        <table class="score-table">
+          <thead><tr><th>Subject</th><th>Mid-sem</th><th>Internal</th><th>Grade</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:500;">Data Structures</td><td style="font-family:var(--mono);">42/50</td><td style="font-family:var(--mono);">18/20</td><td><div class="grade-chip badge-green">A</div></td></tr>
+            <tr><td style="font-weight:500;">OS</td><td style="font-family:var(--mono);">36/50</td><td style="font-family:var(--mono);">14/20</td><td><div class="grade-chip badge-orange">B+</div></td></tr>
+            <tr><td style="font-weight:500;">DBMS</td><td style="font-family:var(--mono);">40/50</td><td style="font-family:var(--mono);">17/20</td><td><div class="grade-chip badge-green">A-</div></td></tr>
+            <tr><td style="font-weight:500;">Networks</td><td style="font-family:var(--mono);">45/50</td><td style="font-family:var(--mono);">19/20</td><td><div class="grade-chip badge-green">A</div></td></tr>
+            <tr><td style="font-weight:500;">Math IV</td><td style="font-family:var(--mono);">38/50</td><td style="font-family:var(--mono);">15/20</td><td><div class="grade-chip badge-orange">B+</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">GPA simulator</div>
+      <div class="card">
+        <div style="font-size:12px;color:var(--text2);margin-bottom:12px;">See how final exam score affects your CGPA</div>
+        <label style="font-size:12px;color:var(--text3);">Final exam: <span id="sim-val" style="color:var(--accent);font-family:var(--mono);font-weight:600;">70%</span></label>
+        <input type="range" min="30" max="100" value="70" step="1" oninput="updateGPA(this.value)" style="width:100%;margin-top:6px;">
+        <div class="gpa-sim">
+          <div class="sim-row"><span class="sim-scenario">If you score <span id="sim-score" style="color:var(--accent);">70%</span></span><span class="sim-gpa" id="sim-gpa" style="color:var(--green);">CGPA → 8.1</span></div>
+          <div class="sim-row"><span class="sim-scenario">Current trajectory</span><span class="sim-gpa" style="color:var(--blue);">CGPA → 7.8</span></div>
+          <div class="sim-row"><span class="sim-scenario">If you score 50%</span><span class="sim-gpa" style="color:var(--orange);">CGPA → 7.4</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ CLUBS & EVENTS ═══════ -->
+<div class="page" id="page-clubs">
+  <div class="page-header">
+    <div class="page-title">Clubs & Events</div>
+    <div class="page-sub">Your clubs, upcoming meets, announcements & campus events</div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;">
+    <button class="btn btn-primary" style="padding:7px 14px;font-size:12px;">All clubs</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;">My clubs 2</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;">Upcoming meets</button>
+    <button class="btn btn-ghost" style="padding:7px 14px;font-size:12px;">Fests & events</button>
+  </div>
+
+  <!-- Upcoming meets strip -->
+  <div class="card" style="margin-bottom:20px;">
+    <div class="section-title" style="margin-bottom:10px;">Upcoming meets this week</div>
+    <div style="display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;">
+      <div style="flex-shrink:0;background:var(--bg3);border-radius:12px;padding:12px 16px;min-width:160px;">
+        <div style="font-size:18px;margin-bottom:6px;">💻</div>
+        <div style="font-size:13px;font-weight:600;">Coding Club</div>
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:2px;">Tomorrow · 4 PM</div>
+        <div style="font-size:11px;color:var(--text3);">Seminar Hall A</div>
+        <span class="badge badge-purple" style="margin-top:6px;font-size:10px;">You're a member</span>
+      </div>
+      <div style="flex-shrink:0;background:var(--bg3);border-radius:12px;padding:12px 16px;min-width:160px;">
+        <div style="font-size:18px;margin-bottom:6px;">🎨</div>
+        <div style="font-size:13px;font-weight:600;">Design Club</div>
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:2px;">Fri · 5 PM</div>
+        <div style="font-size:11px;color:var(--text3);">Creative Studio, D-Blk</div>
+        <span class="badge badge-blue" style="margin-top:6px;font-size:10px;">Open to join</span>
+      </div>
+      <div style="flex-shrink:0;background:var(--bg3);border-radius:12px;padding:12px 16px;min-width:160px;">
+        <div style="font-size:18px;margin-bottom:6px;">🎭</div>
+        <div style="font-size:13px;font-weight:600;">Drama Club</div>
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:2px;">Sat · 10 AM</div>
+        <div style="font-size:11px;color:var(--text3);">Auditorium</div>
+        <span class="badge badge-blue" style="margin-top:6px;font-size:10px;">Open to join</span>
+      </div>
+      <div style="flex-shrink:0;background:var(--bg3);border-radius:12px;padding:12px 16px;min-width:160px;">
+        <div style="font-size:18px;margin-bottom:6px;">♟</div>
+        <div style="font-size:13px;font-weight:600;">Chess Club</div>
+        <div style="font-size:11px;color:var(--text3);font-family:var(--mono);margin-top:2px;">Sun · 3 PM</div>
+        <div style="font-size:11px;color:var(--text3);">Student Lounge</div>
+        <span class="badge badge-purple" style="margin-top:6px;font-size:10px;">You're a member</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="club-grid">
+    <div class="club-card" style="border-color:rgba(167,139,250,0.2);">
+      <div class="club-header">
+        <div class="club-icon" style="background:var(--purple-bg);">💻</div>
+        <div>
+          <div class="club-name">Coding Club</div>
+          <div class="club-members">🧑‍🤝‍🧑 84 members · CSE & ECE</div>
+        </div>
+      </div>
+      <div class="club-next-meet">
+        <div class="meet-label">Next meet</div>
+        <div class="meet-date">Thursday, March 26 · 4:00 PM</div>
+        <div class="meet-location">Seminar Hall A · Main Block</div>
+      </div>
+      <div class="club-announcement"><strong>📣 Hackathon selections:</strong> Inter-college CIPHER 2026 hackathon team selections happening at this meet. Bring a project idea. Teams of 3.</div>
+      <button class="join-btn joined">✓ Member · Leave club</button>
+    </div>
+
+    <div class="club-card">
+      <div class="club-header">
+        <div class="club-icon" style="background:var(--teal-bg);">🔬</div>
+        <div>
+          <div class="club-name">Research & Innovation Club</div>
+          <div class="club-members">🧑‍🤝‍🧑 37 members · All depts</div>
+        </div>
+      </div>
+      <div class="club-next-meet">
+        <div class="meet-label">Next meet</div>
+        <div class="meet-date">Wednesday, April 2 · 3:00 PM</div>
+        <div class="meet-location">Lab 201 · B-Block · Floor 2</div>
+      </div>
+      <div class="club-announcement"><strong>📣 Paper submission:</strong> National Undergraduate Research Conference deadline is April 15. Club mentor available for abstract review every Tuesday.</div>
+      <button class="join-btn" onclick="toggleJoin(this)">+ Join club</button>
+    </div>
+
+    <div class="club-card">
+      <div class="club-header">
+        <div class="club-icon" style="background:var(--blue-bg);">🎤</div>
+        <div>
+          <div class="club-name">Public Speaking & Debate</div>
+          <div class="club-members">🧑‍🤝‍🧑 52 members · All years</div>
+        </div>
+      </div>
+      <div class="club-next-meet">
+        <div class="meet-label">Next meet</div>
+        <div class="meet-date">Monday, March 30 · 5:30 PM</div>
+        <div class="meet-location">Seminar Room 3 · A-Block Fl 3</div>
+      </div>
+      <div class="club-announcement"><strong>📣 Inter-college debate:</strong> University is sending 6 students to IIT Delhi debate tournament on April 12. Applications open till March 31.</div>
+      <button class="join-btn" onclick="toggleJoin(this)">+ Join club</button>
+    </div>
+
+    <div class="club-card" style="border-color:rgba(45,212,191,0.2);">
+      <div class="club-header">
+        <div class="club-icon" style="background:var(--green-bg);">♟</div>
+        <div>
+          <div class="club-name">Chess Club</div>
+          <div class="club-members">🧑‍🤝‍🧑 28 members · All depts</div>
+        </div>
+      </div>
+      <div class="club-next-meet">
+        <div class="meet-label">Next meet</div>
+        <div class="meet-date">Sunday, March 29 · 3:00 PM</div>
+        <div class="meet-location">Student Lounge · Ground Floor</div>
+      </div>
+      <div class="club-announcement"><strong>📣 Tournament bracket released:</strong> Round 2 pairings for the intra-university championship are posted. Contact club president for queries.</div>
+      <button class="join-btn joined">✓ Member · Leave club</button>
+    </div>
+
+    <div class="club-card">
+      <div class="club-header">
+        <div class="club-icon" style="background:var(--orange-bg);">🎨</div>
+        <div>
+          <div class="club-name">Design & Media Club</div>
+          <div class="club-members">🧑‍🤝‍🧑 61 members · All depts</div>
+        </div>
+      </div>
+      <div class="club-next-meet">
+        <div class="meet-label">Next meet</div>
+        <div class="meet-date">Friday, March 28 · 5:00 PM</div>
+        <div class="meet-location">Creative Studio · D-Block</div>
+      </div>
+      <div class="club-announcement"><strong>📣 CIPHER poster design:</strong> Volunteers needed for Tech Fest poster and social media creatives. Figma skills preferred.</div>
+      <button class="join-btn" onclick="toggleJoin(this)">+ Join club</button>
+    </div>
+
+    <div class="club-card">
+      <div class="club-header">
+        <div class="club-icon" style="background:var(--red-bg);">🏸</div>
+        <div>
+          <div class="club-name">Sports Committee</div>
+          <div class="club-members">🧑‍🤝‍🧑 143 members · All depts</div>
+        </div>
+      </div>
+      <div class="club-next-meet">
+        <div class="meet-label">Next event</div>
+        <div class="meet-date">Saturday, March 28 · 7:00 AM</div>
+        <div class="meet-location">Sports Ground · Near Gate 3</div>
+      </div>
+      <div class="club-announcement"><strong>📣 Annual Sports Day:</strong> Events include 100m, badminton, cricket, and tug-of-war. Register by Thursday. Prize worth ₹5000.</div>
+      <button class="join-btn" onclick="toggleJoin(this)">+ Join club</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ANON VOICE ═══════ -->
+<div class="page" id="page-anon">
+  <div class="page-header">
+    <div class="page-title">Anonymous Voice</div>
+    <div class="page-sub">Zero identity stored · AI-moderated · Genuine criticism welcomed · Abuse blocked</div>
+  </div>
+  <div style="background:var(--purple-bg);border:1px solid rgba(167,139,250,0.2);border-radius:10px;padding:12px 14px;margin-bottom:18px;">
+    <div style="font-size:12px;color:var(--purple);font-weight:600;margin-bottom:5px;">How AI moderation works</div>
+    <div style="font-size:12px;color:var(--text2);line-height:1.6;"><strong style="color:var(--green);">Genuine</strong> — any real feedback, even harsh, goes through. <strong style="color:var(--orange);">Troll</strong> — spam, zero actionable content — silently dropped. <strong style="color:var(--red);">Blocked</strong> — slurs, personal attacks — logged for admin only.</div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="section-title">Recent suggestions</div>
+      <div class="anon-list">
+        <div class="anon-msg"><div class="anon-header"><span class="badge badge-green">Genuine</span><span style="font-size:11px;color:var(--text3);font-family:var(--mono);">2h ago · CSE</span></div><div class="anon-text">"Library should stay open till 10 PM during exam week. Many of us don't have quiet space at home."</div><div class="anon-footer"><span style="font-size:11px;color:var(--text3);">Infrastructure</span><button class="upvote-btn">▲ 14</button></div></div>
+        <div class="anon-msg"><div class="anon-header"><span class="badge badge-green">Genuine</span><span style="font-size:11px;color:var(--text3);font-family:var(--mono);">5h ago · CSE</span></div><div class="anon-text">"Teachers should upload slides before the lecture, not 2 days after. How are we supposed to follow along?"</div><div class="anon-footer"><span style="font-size:11px;color:var(--text3);">Academics</span><button class="upvote-btn">▲ 31</button></div></div>
+        <div class="anon-msg"><div class="anon-header"><span class="badge badge-green">Genuine</span><span style="font-size:11px;color:var(--text3);font-family:var(--mono);">1d ago · CSE</span></div><div class="anon-text">"AC in C-Block Lab 302 has been broken for 3 weeks. Sitting there for a 2-hour lab is unbearable."</div><div class="anon-footer"><span style="font-size:11px;color:var(--text3);">Infrastructure</span><button class="upvote-btn">▲ 48</button></div></div>
+        <div class="anon-msg blocked"><div class="anon-header"><span class="badge badge-red">Blocked</span><span style="font-size:11px;color:var(--text3);font-family:var(--mono);">7h ago</span></div><div class="anon-text hidden">[Message hidden — abusive language detected]</div><div class="ai-reason">AI: Personal attack + slur detected · Logged for admin review only</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Submit a suggestion</div>
+      <div class="compose-box">
+        <div style="font-size:11px;color:var(--text3);margin-bottom:8px;">Your identity is never stored. Even server logs don't link this to your account.</div>
+        <textarea class="compose-textarea" id="anon-input" placeholder="Write your suggestion, complaint, or idea..."></textarea>
+        <div id="anon-feedback"></div>
+        <div class="compose-footer"><div class="compose-hint">AI scans before posting · No identity stored</div><button class="submit-btn" onclick="submitAnon()">Submit anonymously</button></div>
+      </div>
+      <div style="margin-top:16px;" class="section-title">Top categories this week</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;"><span style="font-size:13px;font-weight:500;">Academics</span><span class="badge badge-blue">19</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;"><span style="font-size:13px;font-weight:500;">Infrastructure</span><span class="badge badge-purple">14</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;"><span style="font-size:13px;font-weight:500;">Canteen & facilities</span><span class="badge badge-teal">8</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--bg2);border:1px solid var(--border);border-radius:8px;"><span style="font-size:13px;font-weight:500;">Timetable issues</span><span class="badge badge-orange">6</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ADMIN ═══════ -->
+<div class="page" id="page-admin">
+  <div class="page-header">
+    <div class="page-title">Admin Dashboard</div>
+    <div class="page-sub">Not visible to students or faculty · Cross-department analytics · Full control</div>
+  </div>
+  <div style="background:var(--green-bg);border:1px solid rgba(52,217,139,0.2);border-radius:10px;padding:10px 14px;margin-bottom:18px;font-size:12px;color:var(--green);">Access level: University Admin · All departments · Notice publishing enabled · Suggestion moderation enabled</div>
+  <div class="stat-grid">
+    <div class="stat-card blue"><div class="stat-val blue">1,010</div><div class="stat-label">Total students</div><div class="stat-hint">4 departments</div></div>
+    <div class="stat-card green"><div class="stat-val green">79%</div><div class="stat-label">University avg attendance</div><div class="stat-hint">+3% this month</div></div>
+    <div class="stat-card orange"><div class="stat-val orange">47</div><div class="stat-label">Genuine suggestions</div><div class="stat-hint">This week</div></div>
+    <div class="stat-card blue"><div class="stat-val blue">5</div><div class="stat-label">Notices published</div><div class="stat-hint">This month</div></div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="section-title">Department overview</div>
+      <div class="dept-row"><div><div class="dept-name">Computer Science (CSE)</div><div class="dept-meta">342 students · 24 faculty</div></div><span class="badge badge-green">84% avg</span></div>
+      <div class="dept-row"><div><div class="dept-name">Mechanical Engineering</div><div class="dept-meta">289 students · 18 faculty</div></div><span class="badge badge-orange">71% avg</span></div>
+      <div class="dept-row"><div><div class="dept-name">Civil Engineering</div><div class="dept-meta">201 students · 14 faculty</div></div><span class="badge badge-green">79% avg</span></div>
+      <div class="dept-row"><div><div class="dept-name">Electronics (ECE)</div><div class="dept-meta">178 students · 12 faculty</div></div><span class="badge badge-red">68% avg</span></div>
+      <div style="margin-top:16px;" class="section-title">Publish notice</div>
+      <div class="card">
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" style="font-size:11px;color:var(--text3);display:block;margin-bottom:5px;">Notice title</label>
+          <input class="form-input" id="notice-title-input" placeholder="e.g. Revised exam schedule" style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;width:100%;color:var(--text);font-family:var(--font);font-size:13px;outline:none;" />
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label class="form-label" style="font-size:11px;color:var(--text3);display:block;margin-bottom:5px;">Body</label>
+          <textarea style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--text);font-family:var(--font);font-size:13px;resize:none;height:70px;outline:none;" placeholder="Notice details..."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <select style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text2);font-family:var(--font);font-size:12px;outline:none;flex:1;"><option>Category: Academic</option><option>Category: Exam</option><option>Category: Events</option><option>Category: Infrastructure</option></select>
+          <select style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 10px;color:var(--text2);font-family:var(--font);font-size:12px;outline:none;flex:1;"><option>Priority: Normal</option><option>Priority: Urgent</option><option>Priority: Pinned</option></select>
+        </div>
+        <button class="btn btn-primary" style="width:100%;margin-top:10px;font-size:13px;" onclick="publishNotice()">Publish Notice</button>
+        <div id="publish-feedback" style="display:none;margin-top:8px;padding:8px 12px;border-radius:8px;font-size:12px;background:var(--green-bg);color:var(--green);">✓ Notice published to all students</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Suggestion moderation stats</div>
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:12px;">
+          <div style="text-align:center;"><div style="font-size:22px;font-weight:700;color:var(--green);font-family:var(--mono);">47</div><div style="font-size:10px;color:var(--text3);">Genuine</div></div>
+          <div style="text-align:center;"><div style="font-size:22px;font-weight:700;color:var(--red);font-family:var(--mono);">12</div><div style="font-size:10px;color:var(--text3);">Blocked</div></div>
+          <div style="text-align:center;"><div style="font-size:22px;font-weight:700;color:var(--orange);font-family:var(--mono);">8</div><div style="font-size:10px;color:var(--text3);">Trolls</div></div>
+        </div>
+        <div style="font-size:13px;color:var(--text2);">Top issue: <strong style="color:var(--text);">AC broken C-Block Lab 302</strong> — 48 upvotes · Sent to facilities team</div>
+      </div>
+      <div class="section-title">Platforms replaced</div>
+      <div style="display:flex;flex-direction:column;gap:5px;">
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:12px;"><span style="color:var(--text2);">iCloud LMS</span><span class="badge badge-green">✓ Replaced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:12px;"><span style="color:var(--text2);">EMS (exam results portal)</span><span class="badge badge-green">✓ Replaced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:12px;"><span style="color:var(--text2);">Activ Learn (attendance)</span><span class="badge badge-green">✓ Replaced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:12px;"><span style="color:var(--text2);">Moodle (course content)</span><span class="badge badge-green">✓ Replaced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:12px;"><span style="color:var(--text2);">WoodClap (live polls)</span><span class="badge badge-green">✓ Replaced</span></div>
+        <div style="display:flex;justify-content:space-between;padding:8px 12px;background:var(--bg3);border-radius:8px;font-size:12px;"><span style="color:var(--text2);">Notice boards (physical)</span><span class="badge badge-green">✓ Replaced</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ PROFILE ═══════ -->
+<div class="page" id="page-profile">
+  <div class="page-header">
+    <div class="page-title">My Profile</div>
+    <div class="page-sub" id="profile-sub">Student record · CSE Department · Batch 2022–26</div>
+  </div>
+  <div class="profile-hero">
+    <div class="profile-avatar-big" id="profile-av">AS</div>
+    <div>
+      <h2 style="font-size:20px;font-weight:700;" id="profile-fullname">Aryan Sharma</h2>
+      <p style="font-size:13px;color:var(--text2);margin-top:4px;" id="profile-rollno">Roll No: 2022CSE042 · CSE · Semester 5</p>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;" id="profile-tags">
+        <span class="badge badge-blue">B.Tech CSE</span>
+        <span class="badge badge-teal">Batch 2022–26</span>
+        <span class="badge badge-green">CGPA 7.8</span>
+        <span class="badge badge-orange">1 subject at risk</span>
+      </div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div>
+      <div class="section-title">Academic details</div>
+      <div class="card">
+        <table style="width:100%;font-size:13px;border-collapse:collapse;" id="profile-table">
+          <tr style="border-bottom:1px solid var(--border);"><td style="color:var(--text3);padding:9px 0;width:110px;">Department</td><td style="font-weight:500;padding:9px 0;">Computer Science & Engineering</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="color:var(--text3);padding:9px 0;">Programme</td><td style="font-weight:500;padding:9px 0;">B.Tech (4 years)</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="color:var(--text3);padding:9px 0;">Semester</td><td style="font-weight:500;padding:9px 0;">5th · Spring 2026</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="color:var(--text3);padding:9px 0;">Batch</td><td style="font-weight:500;padding:9px 0;">2022–2026</td></tr>
+          <tr style="border-bottom:1px solid var(--border);"><td style="color:var(--text3);padding:9px 0;">CGPA</td><td style="font-weight:700;color:var(--green);padding:9px 0;">7.8 / 10</td></tr>
+          <tr><td style="color:var(--text3);padding:9px 0;">Backlogs</td><td style="font-weight:700;color:var(--green);padding:9px 0;">None</td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="section-title">Pending actions</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--red-bg);border:1px solid rgba(255,77,106,0.2);border-radius:10px;"><div><div style="font-size:13px;font-weight:600;color:var(--red);">OS Lab attendance critical</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Attend 3 more to reach 75%</div></div><span class="badge badge-red">Urgent</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--orange-bg);border:1px solid rgba(255,159,46,0.2);border-radius:10px;"><div><div style="font-size:13px;font-weight:600;color:var(--orange);">Assignment 3 due Friday</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">DSA · Sorting algorithms</div></div><span class="badge badge-orange">Due Fri</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--blue-bg);border:1px solid rgba(108,143,255,0.2);border-radius:10px;"><div><div style="font-size:13px;font-weight:600;color:var(--blue);">Mid-sem timetable released</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">Check exam schedule in Notices</div></div><span class="badge badge-blue">New</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:11px 13px;background:var(--purple-bg);border:1px solid rgba(167,139,250,0.2);border-radius:10px;"><div><div style="font-size:13px;font-weight:600;color:var(--purple);">Coding Club meet tomorrow</div><div style="font-size:11px;color:var(--text3);margin-top:2px;">4 PM · Seminar Hall A · Hackathon selections</div></div><span class="badge badge-purple">Club</span></div>
+      </div>
+      <div style="margin-top:16px;" class="section-title">My clubs</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;"><span>💻</span><span style="font-size:12px;font-weight:600;">Coding Club</span></div>
+        <div style="display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:7px 12px;"><span>♟</span><span style="font-size:12px;font-weight:600;">Chess Club</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end main -->
+</div><!-- end app-shell -->
+</div><!-- end app -->
+
+<script>
+// ══ LOGIN ══
+let currentRole = 'student';
+let loginTab = 'student';
+
+function setLoginTab(role, btn) {
+  loginTab = role;
+  document.querySelectorAll('.login-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('login-student').style.display = 'none';
+  document.getElementById('login-teacher').style.display = 'none';
+  document.getElementById('login-admin').style.display = 'none';
+  document.getElementById('login-' + role).style.display = 'block';
+}
+
+function fillDemo(role) {
+  setLoginTab(role, document.querySelectorAll('.login-tab')[['student','teacher','admin'].indexOf(role)]);
+  if (role === 'student') { document.getElementById('s-id').value = '2022CSE042'; document.getElementById('s-pass').value = 'pass123'; }
+  else if (role === 'teacher') { document.getElementById('t-id').value = 'FAC2019CSE007'; document.getElementById('t-pass').value = 'teach123'; }
+  else { document.getElementById('a-id').value = 'ADMIN001'; document.getElementById('a-pass').value = 'admin123'; document.getElementById('a-2fa').value = '000000'; }
+}
+
+const CREDS = {
+  student: { ids: ['2022cse042','aryan@university.edu'], pass: 'pass123' },
+  teacher: { ids: ['fac2019cse007','dmehta@university.edu'], pass: 'teach123' },
+  admin: { ids: ['admin001'], pass: 'admin123', tfa: '000000' }
+};
+
+function doLogin(role) {
+  let id, pass, tfa;
+  if (role === 'student') { id = (document.getElementById('s-id').value || document.getElementById('s-roll').value || '').trim().toLowerCase(); pass = (document.getElementById('s-pass').value || document.getElementById('s-dob').value || '').trim(); }
+  else if (role === 'teacher') { id = (document.getElementById('t-id').value || '').trim().toLowerCase(); pass = (document.getElementById('t-pass').value || '').trim(); }
+  else { id = (document.getElementById('a-id').value || '').trim().toLowerCase(); pass = (document.getElementById('a-pass').value || '').trim(); tfa = (document.getElementById('a-2fa').value || '').trim(); }
+  const c = CREDS[role];
+  const idOk = c.ids.includes(id);
+  const passOk = pass === c.pass;
+  const tfaOk = role === 'admin' ? tfa === c.tfa : true;
+  if (idOk && passOk && tfaOk) {
+    launchApp(role);
+  } else {
+    const el = document.getElementById('login-err-' + role);
+    el.style.display = 'block';
+    setTimeout(() => { el.style.display = 'none'; }, 3500);
+  }
+}
+
+function launchApp(role) {
+  currentRole = role;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  const roleMap = {
+    student: { name: 'Aryan Sharma', dept: 'CSE · Sem 5 · 2022', av: 'AS', color: 'var(--accent2)', tag: 'Student', tagCls: 'student' },
+    teacher: { name: 'Dr. Deepak Mehta', dept: 'CSE · Faculty', av: 'DM', color: '#4a6dff', tag: 'Faculty', tagCls: 'teacher' },
+    admin: { name: 'Admin Office', dept: 'University Admin', av: 'AD', color: '#1D9E75', tag: 'Admin', tagCls: 'admin' }
+  };
+  const r = roleMap[role];
+  document.getElementById('sb-name').textContent = r.name;
+  document.getElementById('sb-dept').textContent = r.dept;
+  const av = document.getElementById('sb-avatar');
+  av.textContent = r.av; av.style.background = r.color;
+  const rt = document.getElementById('role-tag-display');
+  rt.textContent = r.tag; rt.className = 'role-tag ' + r.tagCls;
+  document.getElementById('home-greeting').textContent = 'Good morning, ' + r.name.split(' ')[role==='admin'?2:1] + ' 👋';
+  if (role === 'admin') { document.querySelector('.admin-only').style.display = 'flex'; } else { document.querySelector('.admin-only').style.display = 'none'; }
+}
+
+function logout() {
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('app').style.display = 'none';
+}
+
+// ══ NAV ══
+function showPage(id, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ══ NOTICE FILTER ══
+function filterNotice(cat, btn) {
+  document.querySelectorAll('.notice-card').forEach(c => {
+    if (cat === 'all' || (c.dataset.cat && c.dataset.cat.includes(cat))) {
+      c.style.display = 'block';
+    } else {
+      c.style.display = 'none';
+    }
+  });
+  document.querySelectorAll('.nav-section + .nav-section ~ .nav-section').forEach(() => {});
+  // update filter btns
+  btn.parentElement.querySelectorAll('button').forEach(b => {
+    b.className = b === btn ? 'btn btn-primary' : 'btn btn-ghost';
+    b.style.padding = '7px 14px'; b.style.fontSize = '12px';
+  });
+}
+
+// ══ OTP ══
+let otpTimer = null, timeLeft = 30;
+function startSession() {
+  document.getElementById('otp-idle-state').style.display = 'none';
+  document.getElementById('otp-active-state').style.display = 'block';
+  document.getElementById('session-status').textContent = 'Live';
+  document.getElementById('session-status').className = 'badge badge-green';
+  timeLeft = 30; updateOTPTimer();
+  clearInterval(otpTimer);
+  otpTimer = setInterval(() => { timeLeft--; updateOTPTimer(); if (timeLeft <= 0) { clearInterval(otpTimer); rotateOTP(); } }, 1000);
+}
+function updateOTPTimer() {
+  document.getElementById('otp-timer').textContent = timeLeft + 's remaining';
+  document.getElementById('otp-bar').style.width = Math.round((timeLeft/30)*100)+'%';
+  document.getElementById('otp-bar').style.background = timeLeft<=5?'var(--red)':timeLeft<=10?'var(--orange)':'var(--green)';
+}
+function rotateOTP() {
+  document.getElementById('otp-display').textContent = Math.floor(1000+Math.random()*9000).toString().split('').join(' ');
+  document.getElementById('otp-bar').style.background = 'var(--green)';
+  timeLeft = 30;
+  clearInterval(otpTimer);
+  otpTimer = setInterval(() => { timeLeft--; updateOTPTimer(); if (timeLeft<=0) { clearInterval(otpTimer); rotateOTP(); } }, 1000);
+}
+function endSession() {
+  clearInterval(otpTimer);
+  document.getElementById('otp-active-state').style.display = 'none';
+  document.getElementById('session-status').textContent = 'Idle';
+  document.getElementById('session-status').className = 'badge badge-blue';
+  document.getElementById('otp-idle-state').style.display = 'block';
+  document.getElementById('otp-idle-state').innerHTML = '<div style="text-align:center;padding:16px;background:var(--green-bg);border-radius:10px;border:1px solid rgba(52,217,139,0.2);"><div style="font-size:14px;font-weight:600;color:var(--green);">Session closed</div><div style="font-size:12px;color:var(--text2);margin-top:3px;">3 / 42 students marked present</div><button class="btn btn-ghost" onclick="resetSession()" style="margin-top:10px;font-size:12px;">Start new session</button></div>';
+}
+function resetSession() {
+  document.getElementById('otp-idle-state').innerHTML = '<button class="btn btn-primary" onclick="startSession()" style="width:100%;">Start attendance session</button>';
+}
+
+// ══ GPA SIM ══
+function updateGPA(val) {
+  document.getElementById('sim-val').textContent = val+'%';
+  document.getElementById('sim-score').textContent = val+'%';
+  const delta = (val-70)/100*1.2;
+  const g = Math.min(10,Math.max(5,7.8+delta)).toFixed(1);
+  const el = document.getElementById('sim-gpa');
+  el.textContent = 'CGPA → '+g;
+  el.style.color = g>=8?'var(--green)':g>=7.5?'var(--blue)':'var(--orange)';
+}
+
+// ══ ANON ══
+const abusive = ['abuse','idiot','stupid','hate','kill','ugly','loser','dumb','fool','jerk','damn','hell','crap','shut up','screw'];
+function submitAnon() {
+  const txt = (document.getElementById('anon-input').value||'').trim();
+  const fb = document.getElementById('anon-feedback');
+  if (!txt||txt.length<15) { fb.className='feedback-msg warn'; fb.textContent='Please write at least a sentence with specific detail.'; return; }
+  if (abusive.some(w=>txt.toLowerCase().includes(w))) { fb.className='feedback-msg error'; fb.textContent='Blocked: abusive language detected. Give critical feedback without personal attacks.'; return; }
+  if (txt.length<30) { fb.className='feedback-msg warn'; fb.textContent='Add more specific detail to get past the AI filter.'; return; }
+  fb.className='feedback-msg success'; fb.textContent='✓ Submitted anonymously. Your identity was never stored.';
+  document.getElementById('anon-input').value='';
+  setTimeout(()=>{fb.className='feedback-msg';},4000);
+}
+
+// ══ CLUBS ══
+function toggleJoin(btn) {
+  if (btn.classList.contains('joined')) { btn.classList.remove('joined'); btn.textContent='+ Join club'; }
+  else { btn.classList.add('joined'); btn.textContent='✓ Member · Leave club'; }
+}
+
+// ══ ADMIN NOTICE ══
+function publishNotice() {
+  const f = document.getElementById('publish-feedback');
+  f.style.display = 'block';
+  setTimeout(()=>{ f.style.display='none'; },3000);
+}
+</script>
+</body>
+</html>
